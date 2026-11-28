@@ -36,6 +36,7 @@
 | idx_rooms_name_search | CREATE INDEX idx_rooms_name_search ON public.rooms USING gin (name gin_trgm_ops) |
 | rooms_unchecked_names | CREATE INDEX rooms_unchecked_names ON public.rooms USING btree (created_at, id) WHERE (checked_at IS NULL) |
 | rooms_flagged_dates | CREATE INDEX rooms_flagged_dates ON public.rooms USING btree (flagged_at DESC) WHERE flagged |
+| rooms_assigned_hosts | CREATE INDEX rooms_assigned_hosts ON public.rooms USING btree (id) WHERE ((mode = 'host'::text) AND (host_id <> ''::text)) |
 
 ## Relations
 

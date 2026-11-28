@@ -9,6 +9,7 @@
 | is_playing | boolean | false | true |  |  |  |
 | position_ms | integer | 0 | true |  |  |  |
 | updated_at | timestamp without time zone | (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text) | true |  |  |  |
+| review_at | timestamp with time zone |  | true |  |  |  |
 
 ## Constraints
 
@@ -22,6 +23,13 @@
 | Name | Definition |
 | ---- | ---------- |
 | playback_state_pkey | CREATE UNIQUE INDEX playback_state_pkey ON public.playback_state USING btree (room_id) |
+| playback_state_review_at | CREATE INDEX playback_state_review_at ON public.playback_state USING btree (COALESCE(review_at, '-infinity'::timestamp with time zone)) WHERE is_playing |
+
+## Triggers
+
+| Name | Definition |
+| ---- | ---------- |
+| playback_review_on_state | CREATE TRIGGER playback_review_on_state BEFORE INSERT OR UPDATE OF current_playlist_item_id, position_ms, is_playing, updated_at ON public.playback_state FOR EACH ROW EXECUTE FUNCTION set_playback_review_at() |
 
 ## Relations
 
