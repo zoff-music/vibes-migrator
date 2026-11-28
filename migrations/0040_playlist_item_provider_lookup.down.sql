@@ -1,0 +1,1 @@
+DROP INDEX CONCURRENTLY idx_playlist_items_provider_lookup;

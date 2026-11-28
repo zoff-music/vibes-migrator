@@ -637,6 +637,15 @@
             "metadata_updated_at",
             "room_id"
           ]
+        },
+        {
+          "name": "idx_playlist_items_provider_lookup",
+          "def": "CREATE INDEX idx_playlist_items_provider_lookup ON public.playlist_items USING btree (source_type, source_id)",
+          "table": "public.playlist_items",
+          "columns": [
+            "source_type",
+            "source_id"
+          ]
         }
       ],
       "constraints": [
