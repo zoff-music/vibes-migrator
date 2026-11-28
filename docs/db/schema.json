@@ -817,6 +817,22 @@
         {
           "name": "playback_review_on_delete",
           "def": "CREATE TRIGGER playback_review_on_delete AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION invalidate_deleted_playback_reviews()"
+        },
+        {
+          "name": "count_playlist_item_inserts",
+          "def": "CREATE TRIGGER count_playlist_item_inserts AFTER INSERT ON public.playlist_items REFERENCING NEW TABLE AS inserted_items FOR EACH STATEMENT EXECUTE FUNCTION count_inserted_playlist_items()"
+        },
+        {
+          "name": "count_playlist_item_deletes",
+          "def": "CREATE TRIGGER count_playlist_item_deletes AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION count_deleted_playlist_items()"
+        },
+        {
+          "name": "count_playlist_item_moves",
+          "def": "CREATE TRIGGER count_playlist_item_moves AFTER UPDATE OF room_id, source_type ON public.playlist_items FOR EACH ROW WHEN (((old.room_id IS DISTINCT FROM new.room_id) OR (old.source_type IS DISTINCT FROM new.source_type))) EXECUTE FUNCTION count_moved_playlist_item()"
+        },
+        {
+          "name": "count_playlist_item_truncation",
+          "def": "CREATE TRIGGER count_playlist_item_truncation AFTER TRUNCATE ON public.playlist_items FOR EACH STATEMENT EXECUTE FUNCTION clear_playlist_item_counts()"
         }
       ]
     },
@@ -3902,6 +3918,91 @@
           ]
         }
       ]
+    },
+    {
+      "name": "public.room_playlist_item_counts",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "room_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "item_count",
+          "type": "bigint",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "room_playlist_item_counts_pkey",
+          "def": "CREATE UNIQUE INDEX room_playlist_item_counts_pkey ON public.room_playlist_item_counts USING btree (room_id, source_type)",
+          "table": "public.room_playlist_item_counts",
+          "columns": [
+            "room_id",
+            "source_type"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "room_playlist_item_counts_item_count_check",
+          "type": "CHECK",
+          "def": "CHECK ((item_count \u003e= 0))",
+          "table": "public.room_playlist_item_counts",
+          "referenced_table": "",
+          "columns": [
+            "item_count"
+          ]
+        },
+        {
+          "name": "room_playlist_item_counts_item_count_not_null",
+          "type": "n",
+          "def": "NOT NULL item_count",
+          "table": "public.room_playlist_item_counts",
+          "referenced_table": "",
+          "columns": [
+            "item_count"
+          ]
+        },
+        {
+          "name": "room_playlist_item_counts_room_id_not_null",
+          "type": "n",
+          "def": "NOT NULL room_id",
+          "table": "public.room_playlist_item_counts",
+          "referenced_table": "",
+          "columns": [
+            "room_id"
+          ]
+        },
+        {
+          "name": "room_playlist_item_counts_source_type_not_null",
+          "type": "n",
+          "def": "NOT NULL source_type",
+          "table": "public.room_playlist_item_counts",
+          "referenced_table": "",
+          "columns": [
+            "source_type"
+          ]
+        },
+        {
+          "name": "room_playlist_item_counts_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (room_id, source_type)",
+          "table": "public.room_playlist_item_counts",
+          "referenced_table": "",
+          "columns": [
+            "room_id",
+            "source_type"
+          ]
+        }
+      ]
     }
   ],
   "functions": [
@@ -4327,6 +4428,30 @@
     },
     {
       "name": "public.invalidate_deleted_playback_reviews",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.count_inserted_playlist_items",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.count_deleted_playlist_items",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.count_moved_playlist_item",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.clear_playlist_item_counts",
       "return_type": "trigger",
       "arguments": "",
       "type": "FUNCTION"

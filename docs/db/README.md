@@ -32,6 +32,7 @@
 | [public.room_reviews](public.room_reviews.md) | 2 |  | BASE TABLE |
 | [public.admin_reviews](public.admin_reviews.md) | 2 |  | BASE TABLE |
 | [public.playlist_authorizations](public.playlist_authorizations.md) | 4 |  | BASE TABLE |
+| [public.room_playlist_item_counts](public.room_playlist_item_counts.md) | 3 |  | BASE TABLE |
 
 ## Stored procedures and functions
 
@@ -108,6 +109,10 @@
 | public.set_playback_review_at | trigger |  | FUNCTION |
 | public.invalidate_playback_review_duration | trigger |  | FUNCTION |
 | public.invalidate_deleted_playback_reviews | trigger |  | FUNCTION |
+| public.count_inserted_playlist_items | trigger |  | FUNCTION |
+| public.count_deleted_playlist_items | trigger |  | FUNCTION |
+| public.count_moved_playlist_item | trigger |  | FUNCTION |
+| public.clear_playlist_item_counts | trigger |  | FUNCTION |
 
 ## Enums
 
