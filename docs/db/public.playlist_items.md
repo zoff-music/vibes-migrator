@@ -62,6 +62,10 @@
 | ---- | ---------- |
 | playback_review_on_duration | CREATE TRIGGER playback_review_on_duration AFTER UPDATE OF duration ON public.playlist_items FOR EACH ROW WHEN ((old.duration IS DISTINCT FROM new.duration)) EXECUTE FUNCTION invalidate_playback_review_duration() |
 | playback_review_on_delete | CREATE TRIGGER playback_review_on_delete AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION invalidate_deleted_playback_reviews() |
+| count_playlist_item_inserts | CREATE TRIGGER count_playlist_item_inserts AFTER INSERT ON public.playlist_items REFERENCING NEW TABLE AS inserted_items FOR EACH STATEMENT EXECUTE FUNCTION count_inserted_playlist_items() |
+| count_playlist_item_deletes | CREATE TRIGGER count_playlist_item_deletes AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION count_deleted_playlist_items() |
+| count_playlist_item_moves | CREATE TRIGGER count_playlist_item_moves AFTER UPDATE OF room_id, source_type ON public.playlist_items FOR EACH ROW WHEN (((old.room_id IS DISTINCT FROM new.room_id) OR (old.source_type IS DISTINCT FROM new.source_type))) EXECUTE FUNCTION count_moved_playlist_item() |
+| count_playlist_item_truncation | CREATE TRIGGER count_playlist_item_truncation AFTER TRUNCATE ON public.playlist_items FOR EACH STATEMENT EXECUTE FUNCTION clear_playlist_item_counts() |
 
 ## Relations
 
