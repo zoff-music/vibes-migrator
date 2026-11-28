@@ -182,6 +182,14 @@
           "columns": [
             "flagged_at"
           ]
+        },
+        {
+          "name": "rooms_assigned_hosts",
+          "def": "CREATE INDEX rooms_assigned_hosts ON public.rooms USING btree (id) WHERE ((mode = 'host'::text) AND (host_id \u003c\u003e ''::text))",
+          "table": "public.rooms",
+          "columns": [
+            "id"
+          ]
         }
       ],
       "constraints": [
@@ -800,6 +808,16 @@
             "id"
           ]
         }
+      ],
+      "triggers": [
+        {
+          "name": "playback_review_on_duration",
+          "def": "CREATE TRIGGER playback_review_on_duration AFTER UPDATE OF duration ON public.playlist_items FOR EACH ROW WHEN ((old.duration IS DISTINCT FROM new.duration)) EXECUTE FUNCTION invalidate_playback_review_duration()"
+        },
+        {
+          "name": "playback_review_on_delete",
+          "def": "CREATE TRIGGER playback_review_on_delete AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION invalidate_deleted_playback_reviews()"
+        }
       ]
     },
     {
@@ -833,6 +851,11 @@
           "type": "timestamp without time zone",
           "nullable": true,
           "default": "(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)"
+        },
+        {
+          "name": "review_at",
+          "type": "timestamp with time zone",
+          "nullable": true
         }
       ],
       "indexes": [
@@ -842,6 +865,14 @@
           "table": "public.playback_state",
           "columns": [
             "room_id"
+          ]
+        },
+        {
+          "name": "playback_state_review_at",
+          "def": "CREATE INDEX playback_state_review_at ON public.playback_state USING btree (COALESCE(review_at, '-infinity'::timestamp with time zone)) WHERE is_playing",
+          "table": "public.playback_state",
+          "columns": [
+            "coalesce"
           ]
         }
       ],
@@ -865,6 +896,12 @@
           "columns": [
             "room_id"
           ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "playback_review_on_state",
+          "def": "CREATE TRIGGER playback_review_on_state BEFORE INSERT OR UPDATE OF current_playlist_item_id, position_ms, is_playing, updated_at ON public.playback_state FOR EACH ROW EXECUTE FUNCTION set_playback_review_at()"
         }
       ]
     },
@@ -4274,6 +4311,24 @@
       "name": "public.gtrgm_options",
       "return_type": "void",
       "arguments": "internal",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.set_playback_review_at",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.invalidate_playback_review_duration",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.invalidate_deleted_playback_reviews",
+      "return_type": "trigger",
+      "arguments": "",
       "type": "FUNCTION"
     }
   ],

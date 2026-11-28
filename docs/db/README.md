@@ -8,7 +8,7 @@
 | [public.rooms](public.rooms.md) | 10 |  | BASE TABLE |
 | [public.room_settings](public.room_settings.md) | 11 |  | BASE TABLE |
 | [public.playlist_items](public.playlist_items.md) | 17 |  | BASE TABLE |
-| [public.playback_state](public.playback_state.md) | 5 |  | BASE TABLE |
+| [public.playback_state](public.playback_state.md) | 6 |  | BASE TABLE |
 | [public.room_users](public.room_users.md) | 10 |  | BASE TABLE |
 | [public.skip_votes](public.skip_votes.md) | 4 |  | BASE TABLE |
 | [public.playlist_item_votes](public.playlist_item_votes.md) | 4 |  | BASE TABLE |
@@ -105,6 +105,9 @@
 | public.strict_word_similarity_dist_op | float4 | text, text | FUNCTION |
 | public.strict_word_similarity_dist_commutator_op | float4 | text, text | FUNCTION |
 | public.gtrgm_options | void | internal | FUNCTION |
+| public.set_playback_review_at | trigger |  | FUNCTION |
+| public.invalidate_playback_review_duration | trigger |  | FUNCTION |
+| public.invalidate_deleted_playback_reviews | trigger |  | FUNCTION |
 
 ## Enums
 

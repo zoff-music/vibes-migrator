@@ -56,6 +56,13 @@
 | idx_playlist_items_youtube_metadata_expiry | CREATE INDEX idx_playlist_items_youtube_metadata_expiry ON public.playlist_items USING btree (metadata_updated_at, room_id) WHERE (source_type = 'youtube'::text) |
 | idx_playlist_items_provider_lookup | CREATE INDEX idx_playlist_items_provider_lookup ON public.playlist_items USING btree (source_type, source_id) |
 
+## Triggers
+
+| Name | Definition |
+| ---- | ---------- |
+| playback_review_on_duration | CREATE TRIGGER playback_review_on_duration AFTER UPDATE OF duration ON public.playlist_items FOR EACH ROW WHEN ((old.duration IS DISTINCT FROM new.duration)) EXECUTE FUNCTION invalidate_playback_review_duration() |
+| playback_review_on_delete | CREATE TRIGGER playback_review_on_delete AFTER DELETE ON public.playlist_items REFERENCING OLD TABLE AS deleted_items FOR EACH STATEMENT EXECUTE FUNCTION invalidate_deleted_playback_reviews() |
+
 ## Relations
 
 ![er](public.playlist_items.svg)

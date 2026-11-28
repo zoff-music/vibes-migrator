@@ -174,26 +174,29 @@
 <!-- public.playback_state -->
 <g id="node5" class="node">
 <title>public.playback_state</title>
-<polygon fill="#efefef" stroke="none" points="1619.22,-382 1619.22,-417.6 1914.15,-417.6 1914.15,-382 1619.22,-382"/>
-<polygon fill="none" stroke="black" points="1619.22,-382 1619.22,-417.6 1914.15,-417.6 1914.15,-382 1619.22,-382"/>
-<text text-anchor="start" x="1626.22" y="-395.4" font-family="Arial Bold" font-size="18.00">public.playback_state</text>
-<text text-anchor="start" x="1782.66" y="-395.4" font-family="Arial" font-size="14.00">    </text>
-<text text-anchor="start" x="1813.78" y="-395.4" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<polygon fill="none" stroke="black" points="1619.22,-351.2 1619.22,-382 1914.15,-382 1914.15,-351.2 1619.22,-351.2"/>
-<text text-anchor="start" x="1626.22" y="-363.4" font-family="Arial" font-size="14.00">room_id </text>
-<text text-anchor="start" x="1680.69" y="-363.4" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1619.22,-320.4 1619.22,-351.2 1914.15,-351.2 1914.15,-320.4 1619.22,-320.4"/>
-<text text-anchor="start" x="1626.22" y="-332.6" font-family="Arial" font-size="14.00">current_playlist_item_id </text>
-<text text-anchor="start" x="1777.18" y="-332.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1619.22,-289.6 1619.22,-320.4 1914.15,-320.4 1914.15,-289.6 1619.22,-289.6"/>
-<text text-anchor="start" x="1626.22" y="-301.8" font-family="Arial" font-size="14.00">is_playing </text>
-<text text-anchor="start" x="1692.37" y="-301.8" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<polygon fill="none" stroke="black" points="1619.22,-258.8 1619.22,-289.6 1914.15,-289.6 1914.15,-258.8 1619.22,-258.8"/>
-<text text-anchor="start" x="1626.22" y="-271" font-family="Arial" font-size="14.00">position_ms </text>
-<text text-anchor="start" x="1704.81" y="-271" font-family="Arial" font-size="14.00" fill="#666666">[integer]</text>
-<polygon fill="none" stroke="black" points="1619.22,-228 1619.22,-258.8 1914.15,-258.8 1914.15,-228 1619.22,-228"/>
-<text text-anchor="start" x="1626.22" y="-240.2" font-family="Arial" font-size="14.00">updated_at </text>
-<text text-anchor="start" x="1700.18" y="-240.2" font-family="Arial" font-size="14.00" fill="#666666">[timestamp without time zone]</text>
+<polygon fill="#efefef" stroke="none" points="1619.22,-397.4 1619.22,-433 1914.15,-433 1914.15,-397.4 1619.22,-397.4"/>
+<polygon fill="none" stroke="black" points="1619.22,-397.4 1619.22,-433 1914.15,-433 1914.15,-397.4 1619.22,-397.4"/>
+<text text-anchor="start" x="1626.22" y="-410.8" font-family="Arial Bold" font-size="18.00">public.playback_state</text>
+<text text-anchor="start" x="1782.66" y="-410.8" font-family="Arial" font-size="14.00">    </text>
+<text text-anchor="start" x="1813.78" y="-410.8" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
+<polygon fill="none" stroke="black" points="1619.22,-366.6 1619.22,-397.4 1914.15,-397.4 1914.15,-366.6 1619.22,-366.6"/>
+<text text-anchor="start" x="1626.22" y="-378.8" font-family="Arial" font-size="14.00">room_id </text>
+<text text-anchor="start" x="1680.69" y="-378.8" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1619.22,-335.8 1619.22,-366.6 1914.15,-366.6 1914.15,-335.8 1619.22,-335.8"/>
+<text text-anchor="start" x="1626.22" y="-348" font-family="Arial" font-size="14.00">current_playlist_item_id </text>
+<text text-anchor="start" x="1777.18" y="-348" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1619.22,-305 1619.22,-335.8 1914.15,-335.8 1914.15,-305 1619.22,-305"/>
+<text text-anchor="start" x="1626.22" y="-317.2" font-family="Arial" font-size="14.00">is_playing </text>
+<text text-anchor="start" x="1692.37" y="-317.2" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
+<polygon fill="none" stroke="black" points="1619.22,-274.2 1619.22,-305 1914.15,-305 1914.15,-274.2 1619.22,-274.2"/>
+<text text-anchor="start" x="1626.22" y="-286.4" font-family="Arial" font-size="14.00">position_ms </text>
+<text text-anchor="start" x="1704.81" y="-286.4" font-family="Arial" font-size="14.00" fill="#666666">[integer]</text>
+<polygon fill="none" stroke="black" points="1619.22,-243.4 1619.22,-274.2 1914.15,-274.2 1914.15,-243.4 1619.22,-243.4"/>
+<text text-anchor="start" x="1626.22" y="-255.6" font-family="Arial" font-size="14.00">updated_at </text>
+<text text-anchor="start" x="1700.18" y="-255.6" font-family="Arial" font-size="14.00" fill="#666666">[timestamp without time zone]</text>
+<polygon fill="none" stroke="black" points="1619.22,-212.6 1619.22,-243.4 1914.15,-243.4 1914.15,-212.6 1619.22,-212.6"/>
+<text text-anchor="start" x="1626.22" y="-224.8" font-family="Arial" font-size="14.00">review_at </text>
+<text text-anchor="start" x="1690.03" y="-224.8" font-family="Arial" font-size="14.00" fill="#666666">[timestamp with time zone]</text>
 </g>
 <!-- public.room_users -->
 <g id="node6" class="node">
