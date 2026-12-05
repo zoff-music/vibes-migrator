@@ -33,6 +33,8 @@
 | [public.admin_reviews](public.admin_reviews.md) | 2 |  | BASE TABLE |
 | [public.playlist_authorizations](public.playlist_authorizations.md) | 4 |  | BASE TABLE |
 | [public.room_playlist_item_counts](public.room_playlist_item_counts.md) | 3 |  | BASE TABLE |
+| [public.room_restrictions](public.room_restrictions.md) | 6 |  | BASE TABLE |
+| [public.room_moderation_log](public.room_moderation_log.md) | 6 |  | BASE TABLE |
 
 ## Stored procedures and functions
 
@@ -113,6 +115,9 @@
 | public.count_deleted_playlist_items | trigger |  | FUNCTION |
 | public.count_moved_playlist_item | trigger |  | FUNCTION |
 | public.clear_playlist_item_counts | trigger |  | FUNCTION |
+| public.room_can_participate | bool | target_room text, target_user text | FUNCTION |
+| public.require_room_participation | bool | target_room text, target_user text | FUNCTION |
+| public.enforce_room_host_eligibility | trigger |  | FUNCTION |
 
 ## Enums
 
