@@ -38,6 +38,12 @@
 | rooms_flagged_dates | CREATE INDEX rooms_flagged_dates ON public.rooms USING btree (flagged_at DESC) WHERE flagged |
 | rooms_assigned_hosts | CREATE INDEX rooms_assigned_hosts ON public.rooms USING btree (id) WHERE ((mode = 'host'::text) AND (host_id <> ''::text)) |
 
+## Triggers
+
+| Name | Definition |
+| ---- | ---------- |
+| room_host_eligibility | CREATE TRIGGER room_host_eligibility BEFORE INSERT OR UPDATE OF host_id ON public.rooms FOR EACH ROW EXECUTE FUNCTION enforce_room_host_eligibility() |
+
 ## Relations
 
 ![er](public.rooms.svg)

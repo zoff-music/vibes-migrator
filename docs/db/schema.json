@@ -264,6 +264,12 @@
             "id"
           ]
         }
+      ],
+      "triggers": [
+        {
+          "name": "room_host_eligibility",
+          "def": "CREATE TRIGGER room_host_eligibility BEFORE INSERT OR UPDATE OF host_id ON public.rooms FOR EACH ROW EXECUTE FUNCTION enforce_room_host_eligibility()"
+        }
       ]
     },
     {
@@ -4003,6 +4009,256 @@
           ]
         }
       ]
+    },
+    {
+      "name": "public.room_restrictions",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "room_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "redacted_at",
+          "type": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "banned_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "room_restrictions_pkey",
+          "def": "CREATE UNIQUE INDEX room_restrictions_pkey ON public.room_restrictions USING btree (room_id, user_id)",
+          "table": "public.room_restrictions",
+          "columns": [
+            "room_id",
+            "user_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "room_restrictions_action_check",
+          "type": "CHECK",
+          "def": "CHECK ((action = ANY (ARRAY['ban'::text, 'timeout'::text, 'unban'::text])))",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "action"
+          ]
+        },
+        {
+          "name": "room_restrictions_action_not_null",
+          "type": "n",
+          "def": "NOT NULL action",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "action"
+          ]
+        },
+        {
+          "name": "room_restrictions_check",
+          "type": "CHECK",
+          "def": "CHECK (((action = 'timeout'::text) = (expires_at IS NOT NULL)))",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "action",
+            "expires_at"
+          ]
+        },
+        {
+          "name": "room_restrictions_redacted_at_not_null",
+          "type": "n",
+          "def": "NOT NULL redacted_at",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "redacted_at"
+          ]
+        },
+        {
+          "name": "room_restrictions_room_id_not_null",
+          "type": "n",
+          "def": "NOT NULL room_id",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "room_id"
+          ]
+        },
+        {
+          "name": "room_restrictions_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "room_restrictions_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (room_id, user_id)",
+          "table": "public.room_restrictions",
+          "referenced_table": "",
+          "columns": [
+            "room_id",
+            "user_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.room_moderation_log",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "room_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "actor_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "room_moderation_log_pkey",
+          "def": "CREATE UNIQUE INDEX room_moderation_log_pkey ON public.room_moderation_log USING btree (id)",
+          "table": "public.room_moderation_log",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "room_moderation_log_action_check",
+          "type": "CHECK",
+          "def": "CHECK ((action = ANY (ARRAY['ban'::text, 'timeout'::text, 'unban'::text])))",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "action"
+          ]
+        },
+        {
+          "name": "room_moderation_log_action_not_null",
+          "type": "n",
+          "def": "NOT NULL action",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "action"
+          ]
+        },
+        {
+          "name": "room_moderation_log_actor_id_not_null",
+          "type": "n",
+          "def": "NOT NULL actor_id",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "actor_id"
+          ]
+        },
+        {
+          "name": "room_moderation_log_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "room_moderation_log_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "room_moderation_log_room_id_not_null",
+          "type": "n",
+          "def": "NOT NULL room_id",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "room_id"
+          ]
+        },
+        {
+          "name": "room_moderation_log_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "room_moderation_log_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.room_moderation_log",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
     }
   ],
   "functions": [
@@ -4455,6 +4711,24 @@
       "return_type": "trigger",
       "arguments": "",
       "type": "FUNCTION"
+    },
+    {
+      "name": "public.room_can_participate",
+      "return_type": "bool",
+      "arguments": "target_room text, target_user text",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.require_room_participation",
+      "return_type": "bool",
+      "arguments": "target_room text, target_user text",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.enforce_room_host_eligibility",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
     }
   ],
   "enums": [
@@ -4472,7 +4746,7 @@
     "meta": {
       "current_schema": "public",
       "search_paths": [
-        "postgres",
+        "kasperrt",
         "public"
       ],
       "dict": {
