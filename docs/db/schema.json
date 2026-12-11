@@ -4259,6 +4259,160 @@
           ]
         }
       ]
+    },
+    {
+      "name": "public.changelog_reactions",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "platform",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "emoji",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "changelog_reactions_pkey",
+          "def": "CREATE UNIQUE INDEX changelog_reactions_pkey ON public.changelog_reactions USING btree (platform, version, user_id)",
+          "table": "public.changelog_reactions",
+          "columns": [
+            "platform",
+            "version",
+            "user_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "changelog_reactions_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "changelog_reactions_emoji_check",
+          "type": "CHECK",
+          "def": "CHECK ((emoji = ANY (ARRAY['👏'::text, '💜'::text, '🪩'::text, '🫠'::text])))",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "emoji"
+          ]
+        },
+        {
+          "name": "changelog_reactions_emoji_not_null",
+          "type": "n",
+          "def": "NOT NULL emoji",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "emoji"
+          ]
+        },
+        {
+          "name": "changelog_reactions_platform_check",
+          "type": "CHECK",
+          "def": "CHECK ((platform = ANY (ARRAY['desktop'::text, 'mobile'::text])))",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "platform"
+          ]
+        },
+        {
+          "name": "changelog_reactions_platform_not_null",
+          "type": "n",
+          "def": "NOT NULL platform",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "platform"
+          ]
+        },
+        {
+          "name": "changelog_reactions_updated_at_not_null",
+          "type": "n",
+          "def": "NOT NULL updated_at",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "updated_at"
+          ]
+        },
+        {
+          "name": "changelog_reactions_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "changelog_reactions_version_check",
+          "type": "CHECK",
+          "def": "CHECK (((version)::text ~ '^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'::text))",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "version"
+          ]
+        },
+        {
+          "name": "changelog_reactions_version_not_null",
+          "type": "n",
+          "def": "NOT NULL version",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "version"
+          ]
+        },
+        {
+          "name": "changelog_reactions_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (platform, version, user_id)",
+          "table": "public.changelog_reactions",
+          "referenced_table": "",
+          "columns": [
+            "platform",
+            "version",
+            "user_id"
+          ]
+        }
+      ]
     }
   ],
   "functions": [
@@ -4742,11 +4896,11 @@
   ],
   "driver": {
     "name": "postgres",
-    "database_version": "PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit",
+    "database_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
     "meta": {
       "current_schema": "public",
       "search_paths": [
-        "kasperrt",
+        "postgres",
         "public"
       ],
       "dict": {
