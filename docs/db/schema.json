@@ -4323,7 +4323,7 @@
         {
           "name": "changelog_reactions_emoji_check",
           "type": "CHECK",
-          "def": "CHECK ((emoji = ANY (ARRAY['👏'::text, '💜'::text, '🪩'::text, '🫠'::text])))",
+          "def": "CHECK (((octet_length(emoji) \u003e= 1) AND (octet_length(emoji) \u003c= 128)))",
           "table": "public.changelog_reactions",
           "referenced_table": "",
           "columns": [

@@ -16,7 +16,7 @@
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
 | changelog_reactions_created_at_not_null | n | NOT NULL created_at |
-| changelog_reactions_emoji_check | CHECK | CHECK ((emoji = ANY (ARRAY['👏'::text, '💜'::text, '🪩'::text, '🫠'::text]))) |
+| changelog_reactions_emoji_check | CHECK | CHECK (((octet_length(emoji) >= 1) AND (octet_length(emoji) <= 128))) |
 | changelog_reactions_emoji_not_null | n | NOT NULL emoji |
 | changelog_reactions_platform_check | CHECK | CHECK ((platform = ANY (ARRAY['desktop'::text, 'mobile'::text]))) |
 | changelog_reactions_platform_not_null | n | NOT NULL platform |
