@@ -62,7 +62,7 @@ make docs
 make docker
 ```
 
-Builds use Go 1.27.2 or newer. `make build` requires gosec and govulncheck to
+Builds use Go 1.27.5 or newer. `make build` requires gosec and govulncheck to
 pass first. `GOSEC_VERSION` pins the current upstream commit and
 `GOVULNCHECK_VERSION` defaults to the latest release.
 
