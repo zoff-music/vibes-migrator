@@ -104,3 +104,10 @@ do not add schema versions.
 
 See the backend [architecture](https://github.com/zoff-music/vibes-backend/blob/main/docs/ARCHITECTURE.md)
 for application boundaries and data flows.
+
+### Listener connections
+
+Apply 0048 before deploying the backend that writes listener client and device
+categories with room presence. Existing rows default to unknown until the next
+heartbeat. No raw user agent is stored. Roll the backend back before reverting
+the migration.
