@@ -985,6 +985,18 @@
           "name": "admin_password_hash",
           "type": "text",
           "nullable": true
+        },
+        {
+          "name": "listener_client",
+          "type": "text",
+          "nullable": false,
+          "default": "'unknown'::text"
+        },
+        {
+          "name": "listener_device",
+          "type": "text",
+          "nullable": false,
+          "default": "'unknown'::text"
         }
       ],
       "indexes": [
@@ -1041,6 +1053,46 @@
           "referenced_table": "",
           "columns": [
             "id"
+          ]
+        },
+        {
+          "name": "room_users_listener_client_check",
+          "type": "CHECK",
+          "def": "CHECK ((listener_client = ANY (ARRAY['unknown'::text, 'web'::text, 'mobile'::text, 'desktop'::text, 'tv'::text, 'embed'::text, 'cast'::text, 'mcp'::text, 'okhttp'::text])))",
+          "table": "public.room_users",
+          "referenced_table": "",
+          "columns": [
+            "listener_client"
+          ]
+        },
+        {
+          "name": "room_users_listener_client_not_null",
+          "type": "n",
+          "def": "NOT NULL listener_client",
+          "table": "public.room_users",
+          "referenced_table": "",
+          "columns": [
+            "listener_client"
+          ]
+        },
+        {
+          "name": "room_users_listener_device_check",
+          "type": "CHECK",
+          "def": "CHECK ((listener_device = ANY (ARRAY['unknown'::text, 'ios'::text, 'android'::text, 'android-tv'::text, 'tizen'::text, 'macos'::text, 'windows'::text, 'linux'::text, 'chromeos'::text])))",
+          "table": "public.room_users",
+          "referenced_table": "",
+          "columns": [
+            "listener_device"
+          ]
+        },
+        {
+          "name": "room_users_listener_device_not_null",
+          "type": "n",
+          "def": "NOT NULL listener_device",
+          "table": "public.room_users",
+          "referenced_table": "",
+          "columns": [
+            "listener_device"
           ]
         },
         {
@@ -4896,7 +4948,7 @@
   ],
   "driver": {
     "name": "postgres",
-    "database_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "database_version": "PostgreSQL 18.7 (Homebrew) on aarch64-apple-darwin27.2.0, compiled by Apple clang version 21.0.0 (clang-2100.4.1.1), 64-bit",
     "meta": {
       "current_schema": "public",
       "search_paths": [

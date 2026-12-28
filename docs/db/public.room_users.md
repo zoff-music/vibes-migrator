@@ -14,12 +14,18 @@
 | joined_at | timestamp without time zone | (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text) | true |  |  |  |
 | last_seen_at | timestamp without time zone | (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text) | true |  |  |  |
 | admin_password_hash | text |  | true |  |  |  |
+| listener_client | text | 'unknown'::text | false |  |  |  |
+| listener_device | text | 'unknown'::text | false |  |  |  |
 
 ## Constraints
 
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
 | room_users_id_not_null | n | NOT NULL id |
+| room_users_listener_client_check | CHECK | CHECK ((listener_client = ANY (ARRAY['unknown'::text, 'web'::text, 'mobile'::text, 'desktop'::text, 'tv'::text, 'embed'::text, 'cast'::text, 'mcp'::text, 'okhttp'::text]))) |
+| room_users_listener_client_not_null | n | NOT NULL listener_client |
+| room_users_listener_device_check | CHECK | CHECK ((listener_device = ANY (ARRAY['unknown'::text, 'ios'::text, 'android'::text, 'android-tv'::text, 'tizen'::text, 'macos'::text, 'windows'::text, 'linux'::text, 'chromeos'::text]))) |
+| room_users_listener_device_not_null | n | NOT NULL listener_device |
 | room_users_room_id_not_null | n | NOT NULL room_id |
 | room_users_pkey | PRIMARY KEY | PRIMARY KEY (id, room_id) |
 
