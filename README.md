@@ -111,3 +111,10 @@ Apply 0048 before deploying the backend that writes listener client and device
 categories with room presence. Existing rows default to unknown until the next
 heartbeat. No raw user agent is stored. Roll the backend back before reverting
 the migration.
+
+### Public page measurements
+
+Apply 0049 before deploying the measurement queries in
+`zoff-music/vibes-backend`. Deploy Platform and Admin afterwards. Revert the
+backend before rolling back the migration. Its down migration drops the
+measurements table and its observations.

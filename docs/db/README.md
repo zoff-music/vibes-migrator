@@ -36,6 +36,7 @@
 | [public.room_restrictions](public.room_restrictions.md) | 6 |  | BASE TABLE |
 | [public.room_moderation_log](public.room_moderation_log.md) | 6 |  | BASE TABLE |
 | [public.changelog_reactions](public.changelog_reactions.md) | 6 |  | BASE TABLE |
+| [public.measurements](public.measurements.md) | 16 |  | BASE TABLE |
 
 ## Stored procedures and functions
 

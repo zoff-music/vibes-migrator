@@ -4465,6 +4465,364 @@
           ]
         }
       ]
+    },
+    {
+      "name": "public.measurements",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "view_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "visit_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "entry",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "page",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "device",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "variant",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "active_ms",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "depth",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "present",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "seen",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "clicked",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "clicks",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "submitted",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "created",
+          "type": "boolean",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "measurements_pkey",
+          "def": "CREATE UNIQUE INDEX measurements_pkey ON public.measurements USING btree (view_id)",
+          "table": "public.measurements",
+          "columns": [
+            "view_id"
+          ]
+        },
+        {
+          "name": "measurements_received_at_idx",
+          "def": "CREATE INDEX measurements_received_at_idx ON public.measurements USING btree (received_at)",
+          "table": "public.measurements",
+          "columns": [
+            "received_at"
+          ]
+        },
+        {
+          "name": "measurements_visit_id_idx",
+          "def": "CREATE INDEX measurements_visit_id_idx ON public.measurements USING btree (visit_id)",
+          "table": "public.measurements",
+          "columns": [
+            "visit_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "measurements_active_ms_check",
+          "type": "CHECK",
+          "def": "CHECK (((active_ms \u003e= 0) AND (active_ms \u003c= 1800000)))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "active_ms"
+          ]
+        },
+        {
+          "name": "measurements_active_ms_not_null",
+          "type": "n",
+          "def": "NOT NULL active_ms",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "active_ms"
+          ]
+        },
+        {
+          "name": "measurements_check",
+          "type": "CHECK",
+          "def": "CHECK (((seen \u0026 present) = seen))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "seen",
+            "present"
+          ]
+        },
+        {
+          "name": "measurements_check1",
+          "type": "CHECK",
+          "def": "CHECK (((clicked \u0026 seen) = clicked))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "clicked",
+            "seen"
+          ]
+        },
+        {
+          "name": "measurements_check2",
+          "type": "CHECK",
+          "def": "CHECK (((NOT created) OR submitted))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "created",
+            "submitted"
+          ]
+        },
+        {
+          "name": "measurements_clicked_not_null",
+          "type": "n",
+          "def": "NOT NULL clicked",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "clicked"
+          ]
+        },
+        {
+          "name": "measurements_clicks_check",
+          "type": "CHECK",
+          "def": "CHECK (((clicks \u003e= 0) AND (clicks \u003c= 10000)))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "clicks"
+          ]
+        },
+        {
+          "name": "measurements_clicks_not_null",
+          "type": "n",
+          "def": "NOT NULL clicks",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "clicks"
+          ]
+        },
+        {
+          "name": "measurements_created_not_null",
+          "type": "n",
+          "def": "NOT NULL created",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "created"
+          ]
+        },
+        {
+          "name": "measurements_depth_check",
+          "type": "CHECK",
+          "def": "CHECK (((depth \u003e= 0) AND (depth \u003c= 100)))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "depth"
+          ]
+        },
+        {
+          "name": "measurements_depth_not_null",
+          "type": "n",
+          "def": "NOT NULL depth",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "depth"
+          ]
+        },
+        {
+          "name": "measurements_device_not_null",
+          "type": "n",
+          "def": "NOT NULL device",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "device"
+          ]
+        },
+        {
+          "name": "measurements_entry_not_null",
+          "type": "n",
+          "def": "NOT NULL entry",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "entry"
+          ]
+        },
+        {
+          "name": "measurements_page_not_null",
+          "type": "n",
+          "def": "NOT NULL page",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "page"
+          ]
+        },
+        {
+          "name": "measurements_present_check",
+          "type": "CHECK",
+          "def": "CHECK (((present \u003e= 0) AND (present \u003c= 8191)))",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "present"
+          ]
+        },
+        {
+          "name": "measurements_present_not_null",
+          "type": "n",
+          "def": "NOT NULL present",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "present"
+          ]
+        },
+        {
+          "name": "measurements_received_at_not_null",
+          "type": "n",
+          "def": "NOT NULL received_at",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "received_at"
+          ]
+        },
+        {
+          "name": "measurements_seen_not_null",
+          "type": "n",
+          "def": "NOT NULL seen",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "seen"
+          ]
+        },
+        {
+          "name": "measurements_source_not_null",
+          "type": "n",
+          "def": "NOT NULL source",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "source"
+          ]
+        },
+        {
+          "name": "measurements_submitted_not_null",
+          "type": "n",
+          "def": "NOT NULL submitted",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "submitted"
+          ]
+        },
+        {
+          "name": "measurements_variant_not_null",
+          "type": "n",
+          "def": "NOT NULL variant",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "variant"
+          ]
+        },
+        {
+          "name": "measurements_view_id_not_null",
+          "type": "n",
+          "def": "NOT NULL view_id",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "view_id"
+          ]
+        },
+        {
+          "name": "measurements_visit_id_not_null",
+          "type": "n",
+          "def": "NOT NULL visit_id",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "visit_id"
+          ]
+        },
+        {
+          "name": "measurements_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (view_id)",
+          "table": "public.measurements",
+          "referenced_table": "",
+          "columns": [
+            "view_id"
+          ]
+        }
+      ]
     }
   ],
   "functions": [
